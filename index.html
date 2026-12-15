@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AETERNUM — Relojoaria mecânica</title>
+<meta name="description" content="AETERNUM: relógios mecânicos de manufatura. Calibre A·01 automático, 18 000 alternâncias por hora, 72 horas de reserva de marcha. Marca conceitual criada pela NH Digital.">
+<meta name="theme-color" content="#040405">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fontes.css" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="fontes.css"></noscript>
+</head>
+<body>
+<a class="pular" href="#agora">Pular para o conteúdo</a>
+
+<div class="carga" id="carga" aria-hidden="true">
+  <svg class="carga__anel" viewBox="0 0 200 200" width="200" height="200">
+    <circle class="carga__trilho" cx="100" cy="100" r="92"/>
+    <circle class="carga__arco" id="cargaArco" cx="100" cy="100" r="92" pathLength="100"/>
+    <g class="carga__marcas" id="cargaMarcas"></g>
+    <line class="carga__ponteiro" x1="100" y1="100" x2="100" y2="26"/>
+  </svg>
+  <p class="carga__texto"><span>Dando corda</span><span id="cargaHora" class="num">00:00:00</span></p>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="sem3d" id="sem3d" hidden><img src="media/aeternum-reserva.jpg" alt="Relógio AETERNUM A·01: caixa de aço, mostrador aberto com o calibre à vista, balanço dourado às 6 horas."></div>
+
+<header class="topo" id="topo">
+  <a class="topo__marca" href="#abertura" aria-label="AETERNUM, início">AETERNUM</a>
+  <nav class="topo__nav" aria-label="Seções">
+    <a href="#trem">Calibre</a>
+    <a href="#anatomia">Anatomia</a>
+    <a href="#materia">Matéria</a>
+    <a href="#ficha">Ficha técnica</a>
+    <a href="#colecao">Coleção</a>
+  </nav>
+  <div class="topo__fim">
+    <span class="topo__hora num" id="hora" aria-label="Hora local">00:00:00</span>
+    <a class="botao botao--fio" href="#contato">Pedir apresentação</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · ABERTURA -->
+  <section class="cena cena--abertura" id="abertura" data-s="abertura">
+    <div class="cena__fixo">
+      <div class="atras">
+        <h1 class="monumento" id="monumento" aria-label="AETERNUM"><span>A</span><span>E</span><span>T</span><span>E</span><span>R</span><span>N</span><span>U</span><span>M</span></h1>
+      </div>
+      <div class="frente abertura__base">
+        <p class="lema" data-intro>Tempo, em estado sólido.</p>
+        <p class="abertura__nota" data-intro>Calibre A·01 de manufatura. Automático, 18&nbsp;000 alternâncias por hora, 72 horas de reserva. Os ponteiros marcam a hora do seu aparelho.</p>
+        <p class="abertura__role" data-intro aria-hidden="true"><i></i>Role para abrir</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · AGORA -->
+  <section class="cena cena--agora" id="agora" data-s="agora" style="--alt:3">
+    <div class="cena__fixo">
+      <div class="frente agora">
+        <div class="passo on" data-passo="0">
+          <p class="contador"><span class="contador__n num" id="osc">0</span></p>
+          <h2 class="titulo titulo--m">oscilações do balanço desde que você abriu esta página.</h2>
+          <p class="texto">Cada vaivém leva 0,4 segundo. São 18&nbsp;000 alternâncias por hora, 432&nbsp;000 por dia. Nenhuma pilha, nenhum circuito: uma espiral de aço mais fina que um fio de cabelo, respirando.</p>
+        </div>
+        <div class="passo" data-passo="1">
+          <h2 class="titulo titulo--g">Aqui, um segundo dura catorze.</h2>
+          <p class="texto">A cada passagem do balanço, a âncora solta um único dente da roda de escape e trava o seguinte. O que você ouve como tique é esse rubi batendo no dente.</p>
+          <p class="etiqueta">Movimento em câmera lenta, 1/14 da velocidade real</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · TREM -->
+  <section class="cena cena--trem" id="trem" data-s="trem" style="--alt:6.5">
+    <div class="cena__fixo">
+      <div class="frente trem">
+        <header class="trem__cab">
+          <h2 class="titulo titulo--g">Da mola ao segundo</h2>
+          <p class="texto">Seis eixos levam a força do tambor até o balanço. Cada engrenagem multiplica a velocidade da anterior; a conta fecha em 18&nbsp;000 alternâncias por hora.</p>
+        </header>
+        <ol class="trem__lista" id="tremLista">
+          <li><span class="trem__alg">I</span><div><h3>Tambor</h3><p><b>80 dentes</b> · uma volta a cada 8 horas</p><p class="trem__mais">Guarda a mola principal: nove voltas, 72 horas de marcha.</p></div></li>
+          <li><span class="trem__alg">II</span><div><h3>Roda de centro</h3><p><b>64 dentes</b> · uma volta por hora</p><p class="trem__mais">No mesmo eixo vai o ponteiro dos minutos.</p></div></li>
+          <li><span class="trem__alg">III</span><div><h3>Terceira roda</h3><p><b>60 dentes</b> · uma volta a cada 7 min 30 s</p><p class="trem__mais">Só transmite. Fica entre a hora e o minuto.</p></div></li>
+          <li><span class="trem__alg">IV</span><div><h3>Quarta roda</h3><p><b>70 dentes</b> · uma volta por minuto</p><p class="trem__mais">Carrega o ponteiro dos pequenos segundos.</p></div></li>
+          <li><span class="trem__alg">V</span><div><h3>Roda de escape</h3><p><b>15 dentes</b> · uma volta a cada 6 segundos</p><p class="trem__mais">Em silício. Avança um dente a cada duas alternâncias.</p></div></li>
+          <li><span class="trem__alg">VI</span><div><h3>Balanço</h3><p><b>2,5 Hz</b> · cinco batidas por segundo</p><p class="trem__mais">Corta o tempo em partes iguais. Tudo antes dele é só força.</p></div></li>
+        </ol>
+        <p class="trem__conta" aria-hidden="true"><span>× 8</span><span>× 8</span><span>× 7,5</span><span>× 10</span><span>× 30</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · ANATOMIA -->
+  <section class="cena cena--anatomia" id="anatomia" data-s="anatomia" style="--alt:4.2">
+    <div class="cena__fixo">
+      <div class="frente anatomia">
+        <header class="anatomia__cab">
+          <h2 class="titulo titulo--g">Nada escondido</h2>
+          <p class="texto">Treze conjuntos, de uma safira à outra. Role para desmontar.</p>
+        </header>
+        <div class="rotulos" id="rotulos" aria-hidden="true"></div>
+        <ul class="anatomia__lista" aria-label="Conjuntos do relógio, do vidro ao fundo">
+          <li>Safira abaulada e luneta</li><li>Ponteiros</li><li>Anel das horas</li><li>Ponte do balanço</li><li>Balanço e espiral</li><li>Pontes, corda e minuteria</li><li>Rodagem</li><li>Escape</li><li>Tambor</li><li>Platina</li><li>Caixa</li><li>Rotor de ouro</li><li>Fundo de safira</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · MATÉRIA -->
+  <section class="cena cena--materia" id="materia" data-s="materia" style="--alt:5.4">
+    <div class="cena__fixo">
+      <div class="frente materia">
+        <p class="materia__abre texto">Acabado onde ninguém olha.</p>
+        <div class="materia__passos">
+          <div class="passo on" data-passo="0"><h2 class="palavra">Anglage</h2><p class="texto">Toda aresta das pontes recebe um chanfro a 45°, polido até virar espelho. É o fio de luz que contorna cada peça.</p></div>
+          <div class="passo" data-passo="1"><h2 class="palavra">Côtes de Genève</h2><p class="texto">Faixas onduladas riscadas na face das pontes. Cada uma devolve a luz num ângulo, e a superfície parece se mover.</p></div>
+          <div class="passo" data-passo="2"><h2 class="palavra">Aço azulado</h2><p class="texto">Parafusos e espiral são aquecidos a 290&nbsp;°C até o aço mudar de cor. Não é tinta: é uma camada de óxido com milésimos de milímetro.</p></div>
+          <div class="passo" data-passo="3"><h2 class="palavra">Perlage</h2><p class="texto">Na platina, círculos sobrepostos, um a um. Ficam por baixo de tudo, do lado que encosta no pulso. São feitos mesmo assim.</p></div>
+        </div>
+        <ol class="materia__pontos" id="materiaPontos" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · VERSO -->
+  <section class="cena cena--verso" id="verso" data-s="verso" style="--alt:3.4">
+    <div class="cena__fixo">
+      <div class="frente verso">
+        <h2 class="titulo titulo--g">Você dá a corda</h2>
+        <p class="texto">Pelo fundo de safira, a massa oscilante de ouro 22 quilates. Ela gira com o pulso e arma a mola principal. Aqui, quem gira é a sua rolagem.</p>
+        <p class="verso__leitura"><span class="num" id="voltas">0,0</span><span>voltas do rotor nesta visita</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · ESCURO -->
+  <section class="cena cena--escuro" id="escuro" data-s="escuro" style="--alt:3">
+    <div class="cena__fixo">
+      <div class="frente escuro">
+        <h2 class="titulo titulo--xg">Apague<br>a luz.</h2>
+        <p class="texto">As horas continuam lá. O pigmento carrega com o dia e devolve em azul, por dez horas, sem energia nenhuma.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · FICHA TÉCNICA -->
+  <section class="folha" id="ficha" data-s="ficha">
+    <div class="folha__dentro">
+      <header class="folha__cab">
+        <h2 class="titulo titulo--g">Ficha técnica</h2>
+        <p class="texto">A·01, referência AE-0140. Cotas em milímetros.</p>
+      </header>
+      <div class="folha__desenho" id="desenho" role="img" aria-label="Desenho técnico do A·01: vista frontal com 40 milímetros de diâmetro e 49,9 de asa a asa; vista lateral com 11,8 de espessura."></div>
+      <dl class="folha__dados">
+        <div><dt>Caixa</dt><dd>Aço 904L, escovado e polido · 40 mm</dd></div>
+        <div><dt>Espessura</dt><dd>11,8 mm com a safira</dd></div>
+        <div><dt>Vidros</dt><dd>Safira abaulada na frente, plana no fundo, antirreflexo</dd></div>
+        <div><dt>Calibre</dt><dd>A·01, corda automática, mostrador aberto</dd></div>
+        <div><dt>Frequência</dt><dd>18&nbsp;000 alternâncias por hora (2,5 Hz)</dd></div>
+        <div><dt>Reserva de marcha</dt><dd>72 horas</dd></div>
+        <div><dt>Rubis</dt><dd>27</dd></div>
+        <div><dt>Regulagem</dt><dd>−2 / +4 segundos por dia, em cinco posições</dd></div>
+        <div><dt>Estanqueidade</dt><dd>10 atm (100 metros)</dd></div>
+        <div><dt>Pulseira</dt><dd>Couro de bezerro, 20 mm entre asas</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 9 · COLEÇÃO -->
+  <section class="cena cena--colecao" id="colecao" data-s="colecao" style="--alt:2.6">
+    <div class="cena__fixo">
+      <div class="frente colecao">
+        <header>
+          <h2 class="titulo titulo--g">Três matérias, um calibre</h2>
+          <p class="texto">Cem peças numeradas de cada. Escolha uma para ver no relógio.</p>
+        </header>
+        <div class="colecao__opcoes" role="radiogroup" aria-label="Matéria da caixa" id="opcoes">
+          <button role="radio" aria-checked="true" data-v="aco"><i style="--c:#cfd2d7"></i><span><b>A·01 Aço</b>Aço 904L · lume azul</span></button>
+          <button role="radio" aria-checked="false" data-v="ouro"><i style="--c:#e2a983"></i><span><b>A·01 Ouro</b>Ouro rosa 5N · lume verde</span></button>
+          <button role="radio" aria-checked="false" data-v="noite"><i style="--c:#33363c"></i><span><b>A·01 Noite</b>Titânio com DLC preto · lume verde</span></button>
+        </div>
+        <a class="botao" href="#contato">Pedir apresentação desta peça</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · A CASA -->
+  <section class="casa" id="casa" data-s="casa">
+    <div class="casa__dentro">
+      <h2 class="titulo titulo--xg">Feito devagar,<br>de propósito.</h2>
+      <div class="casa__cols">
+        <div class="casa__batida" id="batida" aria-hidden="true"></div>
+        <p class="texto">A AETERNUM é uma casa imaginária. Foi criada pela NH Digital para mostrar o que um site pode fazer por uma marca de alto valor: em vez de fotos de catálogo, o produto inteiro, funcionando, na tela de quem visita.</p>
+        <p class="texto">O relógio desta página não é um vídeo nem um arquivo comprado. Foi desenhado em código, peça por peça: do tambor ao balanço, as engrenagens obedecem às relações de um calibre real de 18&nbsp;000 alternâncias por hora, e os ponteiros acompanham o relógio do seu aparelho.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · ENCERRAMENTO -->
+  <section class="cena cena--fim" id="contato" data-s="fim" style="--alt:1.6">
+    <div class="cena__fixo">
+      <div class="atras"><p class="monumento monumento--hora num" id="horaGrande" aria-hidden="true"><span id="horaH">00</span><span id="horaM">00</span></p></div>
+      <div class="frente fim">
+        <h2 class="titulo titulo--g">Ainda está marcando.</h2>
+        <p class="texto">Quer ver a sua marca apresentada assim? A NH Digital desenha e programa sites sob medida, do produto em 3D ao botão de pedido.</p>
+        <div class="fim__acoes">
+          <a class="botao" id="zap" href="https://wa.me/5535997532881?text=Ol%C3%A1%2C%20NH%20Digital!%20Vi%20o%20conceito%20AETERNUM%20e%20quero%20conversar%20sobre%20um%20site." target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
+          <a class="botao botao--fio botao--email" href="mailto:nhdigitalservicos@gmail.com?subject=Conceito%20AETERNUM">nhdigitalservicos@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p class="rodape__marca">AETERNUM</p>
+  <nav aria-label="Rodapé"><a href="#abertura">Início</a><a href="#trem">Calibre</a><a href="#anatomia">Anatomia</a><a href="#materia">Matéria</a><a href="#ficha">Ficha técnica</a><a href="#colecao">Coleção</a><a href="#contato">Contato</a></nav>
+  <p class="rodape__contato">WhatsApp <a href="https://wa.me/5535997532881" target="_blank" rel="noopener noreferrer">(35) 99753-2881</a> · <a href="mailto:nhdigitalservicos@gmail.com">nhdigitalservicos@gmail.com</a></p>
+  <p class="rodape__aviso">AETERNUM é uma marca fictícia. Relógio, calibre, especificações e série limitada são parte de um conceito de site criado pela NH Digital; nada aqui está à venda.</p>
+</footer>
+
+<nav class="regua" id="regua" aria-label="Progresso da página"><i class="regua__cursor" id="reguaCursor"></i></nav>
+
+<noscript><style>.carga{display:none}#gl{display:none}</style></noscript>
+<script src="app.js"></script>
+</body>
+</html>
